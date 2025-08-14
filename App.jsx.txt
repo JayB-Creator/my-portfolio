@@ -1,0 +1,380 @@
+import { useState } from "react";
+
+const App = () => {
+  const [activeProduct, setActiveProduct] = useState(null);
+  const [form, setForm] = useState({ name: '', email: '', org: '', message: '' });
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  const products = [
+    {
+      id: 1,
+      name: "SolarLink Standard",
+      description: "All-in-one solar mobile office for 4 workstations. Includes lighting, power outlets, and ventilation. Ideal for remote government and NGO field operations.",
+      price: 22000,
+      image: "https://via.placeholder.com/600x400?text=SolarLink+Standard",
+      specs: ["4 Workstations", "2.5kW Solar Array", "Battery Backup (72h)", "LED Lighting", "Ventilation System", "Wi-Fi Ready"]
+    },
+    {
+      id: 2,
+      name: "SolarLink Edu",
+      description: "Complete solar classroom for remote schools. Includes 2 computer sets, printer, Wi-Fi router, projector, and teacher desk — everything needed for digital learning.",
+      price: 31000,
+      image: "https://via.placeholder.com/600x400?text=SolarLink+Edu",
+      specs: ["2 Computer Sets", "Laser Printer", "Wi-Fi Internet", "Projector & Screen", "Student Benches", "Solar Charging Lockers", "Teacher Workstation"]
+    },
+    {
+      id: 3,
+      name: "SolarLink Gov",
+      description: "Secure, full-featured mobile office for LLG and government centers. Comes with computer sets, printer, internet connectivity, secure storage, and communication tools.",
+      price: 35000,
+      image: "https://via.placeholder.com/600x400?text=SolarLink+Gov",
+      specs: ["2 Computer Sets", "Laser Printer", "Wi-Fi Internet", "Secure Filing", "Radio Comms", "All-Weather Build", "Diesel-Free Operation"]
+    }
+  ];
+
+  const handleFormSubmit = (e) => {
+    e.preventDefault();
+    alert(`Thank you, ${form.name}! We'll contact you shortly about your solar office needs.`);
+    setForm({ name: '', email: '', org: '', message: '' });
+  };
+
+  return (
+    <div className="min-h-screen bg-black text-white">
+      {/* Navigation */}
+      <nav className="bg-black border-b border-gray-800 sticky top-0 z-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-between items-center h-16">
+            <div className="flex items-center">
+              <img 
+                src="logo.png" 
+                alt="Moshan SolarLink Logo" 
+                className="h-10 md:h-12"
+              />
+            </div>
+            <div className="hidden md:flex items-center space-x-8">
+              <a href="#home" className="hover:text-amber-400 transition duration-200">Home</a>
+              <a href="#products" className="hover:text-amber-400 transition duration-200">Products</a>
+              <a href="#impact" className="hover:text-amber-400 transition duration-200">Impact</a>
+              <a href="#contact" className="hover:text-amber-400 transition duration-200">Contact</a>
+              <button className="bg-amber-500 text-black px-4 py-2 rounded-lg font-semibold hover:bg-amber-400 transition duration-200">
+                Get Quote
+              </button>
+            </div>
+            <button 
+              onClick={() => setMenuOpen(!menuOpen)} 
+              className="md:hidden text-amber-400"
+            >
+              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+            </button>
+          </div>
+        </div>
+        {/* Mobile Menu */}
+        {menuOpen && (
+          <div className="md:hidden bg-black border-t border-gray-800">
+            <div className="px-4 py-3 space-y-3">
+              <a href="#home" className="block text-amber-400 hover:text-white">Home</a>
+              <a href="#products" className="block text-amber-400 hover:text-white">Products</a>
+              <a href="#impact" className="block text-amber-400 hover:text-white">Impact</a>
+              <a href="#contact" className="block text-amber-400 hover:text-white">Contact</a>
+              <button className="w-full text-center bg-amber-500 text-black py-2 rounded-lg font-semibold">
+                Get Quote
+              </button>
+            </div>
+          </div>
+        )}
+      </nav>
+
+      {/* Hero Section */}
+      <section id="home" className="relative bg-black py-24 lg:py-32 overflow-hidden">
+        <div 
+          className="absolute inset-0 bg-cover bg-center opacity-20"
+          style={{ backgroundImage: "url('hero-bg.jpg')" }}
+        ></div>
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center lg:text-left">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            <div>
+              <h1 className="text-4xl md:text-6xl font-bold leading-tight">
+                Power Your Work
+                <span className="text-amber-400 block">Anywhere with SolarLink</span>
+              </h1>
+              <p className="text-lg md:text-xl text-gray-300 mt-6 leading-relaxed">
+                No grid? No problem. Moshan SolarLink delivers fully equipped, solar-powered mobile offices to remote schools, LLG centers, and government hubs — sustainable, reliable, and ready to work.
+              </p>
+              <div className="mt-10 flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                <a href="#products" className="bg-amber-500 text-black px-8 py-4 rounded-lg font-semibold hover:bg-amber-400 transition text-center">
+                  Explore Units
+                </a>
+                <a href="#contact" className="border-2 border-amber-500 text-white px-8 py-4 rounded-lg font-semibold hover:bg-amber-900 transition text-center">
+                  Get a Quote
+                </a>
+              </div>
+              <div className="mt-12 grid grid-cols-3 gap-6 text-center">
+                <div>
+                  <div className="text-2xl font-bold text-amber-400">100%</div>
+                  <div className="text-gray-400 text-sm">Solar Powered</div>
+                </div>
+                <div>
+                  <div className="text-2xl font-bold text-amber-400">0kg</div>
+                  <div className="text-gray-400 text-sm">CO₂ Emissions</div>
+                </div>
+                <div>
+                  <div className="text-2xl font-bold text-amber-400">24/7</div>
+                  <div className="text-gray-400 text-sm">Power Availability</div>
+                </div>
+              </div>
+            </div>
+            <div className="relative">
+              <img 
+                src="office-exterior.jpg" 
+                alt="SolarLink Mobile Office" 
+                className="rounded-2xl shadow-2xl"
+              />
+              <div className="absolute -bottom-4 -left-4 bg-black p-4 border border-amber-500 rounded-xl">
+                <div className="text-xl font-bold text-amber-400">No Diesel. No Grid.</div>
+                <div className="text-gray-400 text-sm">Just Sun & Productivity</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Products */}
+      <section id="products" className="py-24 bg-black">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold text-white">Our Solar Mobile Offices</h2>
+            <p className="text-xl text-gray-300 mt-4 max-w-3xl mx-auto">
+              Designed for remote education, governance, and field operations. Each unit is weatherproof, solar-powered, and includes full digital infrastructure.
+            </p>
+          </div>
+          <div className="grid md:grid-cols-3 gap-10">
+            {products.map((product) => (
+              <div key={product.id} className="bg-gray-900 border border-gray-800 rounded-2xl overflow-hidden hover:border-amber-500 transition group">
+                <img src={product.image} alt={product.name} className="w-full h-48 object-cover" />
+                <div className="p-6">
+                  <h3 className="text-2xl font-bold text-white">{product.name}</h3>
+                  <p className="text-gray-300 mt-2">{product.description}</p>
+                  <ul className="mt-4 space-y-2">
+                    {product.specs.map((spec, i) => (
+                      <li key={i} className="text-sm text-gray-400 flex items-center">
+                        <svg className="w-4 h-4 text-amber-400 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                          <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                        </svg>
+                        {spec}
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="mt-6 flex items-center justify-between">
+                    <div className="text-2xl font-bold text-amber-400">${product.price.toLocaleString()}</div>
+                    <button 
+                      onClick={() => setActiveProduct(product)}
+                      className="bg-amber-500 text-black px-4 py-2 rounded-lg font-semibold hover:bg-amber-400 transition"
+                    >
+                      Get Quote
+                    </button>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Impact */}
+      <section id="impact" className="py-24 bg-black">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            <div>
+              <h2 className="text-4xl font-bold text-white">Empowering Remote Communities</h2>
+              <p className="text-xl text-gray-300 mt-6">
+                Moshan SolarLink brings light, connectivity, and productivity to areas without reliable power — enabling education, governance, and development.
+              </p>
+              <div className="mt-8 space-y-6">
+                <div className="flex items-start">
+                  <div className="bg-amber-500 p-3 rounded-full mr-4">
+                    <svg className="w-6 h-6 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                    </svg>
+                  </div>
+                  <div>
+                    <h3 className="text-lg font-semibold text-white">Sustainable & Clean</h3>
+                    <p className="text-gray-400">Zero emissions. No diesel. Just solar energy.</p>
+                  </div>
+                </div>
+                <div className="flex items-start">
+                  <div className="bg-amber-500 p-3 rounded-full mr-4">
+                    <svg className="w-6 h-6 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                    </svg>
+                  </div>
+                  <div>
+                    <h3 className="text-lg font-semibold text-white">Digital Learning Ready</h3>
+                    <p className="text-gray-400">SolarLink Edu includes computers, printer, and internet — everything a school needs.</p>
+                  </div>
+                </div>
+                <div className="flex items-start">
+                  <div className="bg-amber-500 p-3 rounded-full mr-4">
+                    <svg className="w-6 h-6 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <h3 className="text-lg font-semibold text-white">Government-Ready</h3>
+                    <p className="text-gray-400">Secure, reliable, and fully equipped for LLG and government operations.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div>
+              <img 
+                src="school-install.jpg" 
+                alt="Solar office in remote school" 
+                className="rounded-2xl shadow-xl"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Contact */}
+      <section id="contact" className="py-24 bg-black">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-4xl font-bold text-white">Get Your Solar Office Today</h2>
+            <p className="text-xl text-gray-300 mt-4">
+              Request a quote or custom design consultation.
+            </p>
+          </div>
+          <form onSubmit={handleFormSubmit} className="space-y-6">
+            <div className="grid md:grid-cols-2 gap-6">
+              <div>
+                <label className="block text-sm font-medium text-gray-300 mb-2">Name</label>
+                <input
+                  type="text"
+                  required
+                  value={form.name}
+                  onChange={(e) => setForm({ ...form, name: e.target.value })}
+                  className="w-full px-4 py-3 bg-gray-900 border border-gray-700 rounded-lg text-white focus:ring-2 focus:ring-amber-500 focus:border-transparent"
+                />
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-gray-300 mb-2">Email</label>
+                <input
+                  type="email"
+                  required
+                  value={form.email}
+                  onChange={(e) => setForm({ ...form, email: e.target.value })}
+                  className="w-full px-4 py-3 bg-gray-900 border border-gray-700 rounded-lg text-white focus:ring-2 focus:ring-amber-500 focus:border-transparent"
+                />
+              </div>
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-300 mb-2">Organization</label>
+              <input
+                type="text"
+                required
+                value={form.org}
+                onChange={(e) => setForm({ ...form, org: e.target.value })}
+                className="w-full px-4 py-3 bg-gray-900 border border-gray-700 rounded-lg text-white focus:ring-2 focus:ring-amber-500 focus:border-transparent"
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-300 mb-2">Message</label>
+              <textarea
+                rows="5"
+                value={form.message}
+                onChange={(e) => setForm({ ...form, message: e.target.value })}
+                className="w-full px-4 py-3 bg-gray-900 border border-gray-700 rounded-lg text-white focus:ring-2 focus:ring-amber-500 focus:border-transparent"
+                placeholder="Tell us about your location, needs, and how many units you're interested in..."
+              ></textarea>
+            </div>
+            <button
+              type="submit"
+              className="w-full bg-amber-500 text-black py-4 rounded-lg font-semibold hover:bg-amber-400 transition"
+            >
+              Request Quote
+            </button>
+          </form>
+          <div className="mt-12 text-center space-y-2 text-gray-400">
+            <p>Email: <a href="mailto:moshanengineering@gmail.com" className="text-amber-400 hover:underline">moshanengineering@gmail.com</a></p>
+            <p>WhatsApp: <a href="https://wa.me/67571536821" className="text-amber-400 hover:underline">+675 7153 6821</a></p>
+            <p>P.O Box 2571, Vision City 1121, Port Moresby, NCD, Papua New Guinea</p>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-black border-t border-gray-800 py-12">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid md:grid-cols-4 gap-8">
+            <div className="md:col-span-2">
+              <img 
+                src="logo.png" 
+                alt="Moshan SolarLink Logo" 
+                className="h-10 mb-4"
+              />
+              <p className="text-gray-400 max-w-md">
+                Powering remote work and learning with sustainable solar energy. No grid? No problem.
+              </p>
+            </div>
+            <div>
+              <h3 className="font-semibold text-amber-400 mb-4">Products</h3>
+              <ul className="space-y-2 text-gray-400">
+                <li><a href="#products" className="hover:text-amber-400 transition">SolarLink Standard</a></li>
+                <li><a href="#products" className="hover:text-amber-400 transition">SolarLink Edu</a></li>
+                <li><a href="#products" className="hover:text-amber-400 transition">SolarLink Gov</a></li>
+              </ul>
+            </div>
+            <div>
+              <h3 className="font-semibold text-amber-400 mb-4">Contact</h3>
+              <ul className="space-y-2 text-gray-400">
+                <li><a href="#contact" className="hover:text-amber-400 transition">Get a Quote</a></li>
+                <li><a href="mailto:moshanengineering@gmail.com" className="hover:text-amber-400 transition">Email Us</a></li>
+                <li><a href="https://wa.me/67571536821" className="hover:text-amber-400 transition">WhatsApp</a></li>
+              </ul>
+            </div>
+          </div>
+          <div className="border-t border-gray-800 mt-8 pt-8 text-center text-gray-500 text-sm">
+            <p>&copy; 2024 Moshan SolarLink. All rights reserved.</p>
+          </div>
+        </div>
+      </footer>
+
+      {/* Quote Modal */}
+      {activeProduct && (
+        <div className="fixed inset-0 bg-black bg-opacity-80 flex items-center justify-center z-50 p-4">
+          <div className="bg-gray-900 rounded-2xl max-w-md w-full p-8 border border-gray-700">
+            <h3 className="text-2xl font-bold text-white">Request Quote: {activeProduct.name}</h3>
+            <p className="text-amber-400 mt-2 font-semibold">Price: ${activeProduct.price.toLocaleString()}</p>
+            <p className="text-gray-400 text-sm mt-2">
+              {activeProduct.id === 2 && "Includes: 2 computers, printer, Wi-Fi, projector, teacher desk."}
+              {activeProduct.id === 3 && "Includes: 2 computers, printer, Wi-Fi, secure storage, comms."}
+              {activeProduct.id === 1 && "Workstations, lighting, power, ventilation, Wi-Fi ready."}
+            </p>
+            <form onSubmit={(e) => {
+              e.preventDefault();
+              alert(`Thank you! We'll send a quote for ${activeProduct.name} shortly.`);
+              setActiveProduct(null);
+            }} className="mt-6 space-y-4">
+              <input type="text" placeholder="Your Name" required className="w-full px-4 py-3 bg-gray-800 border border-gray-600 rounded-lg text-white" />
+              <input type="email" placeholder="Email" required className="w-full px-4 py-3 bg-gray-800 border border-gray-600 rounded-lg text-white" />
+              <textarea placeholder="Project details..." rows="3" className="w-full px-4 py-3 bg-gray-800 border border-gray-600 rounded-lg text-white"></textarea>
+              <div className="flex gap-4">
+                <button type="button" onClick={() => setActiveProduct(null)} className="flex-1 px-4 py-3 border border-gray-600 text-white rounded-lg hover:bg-gray-700">
+                  Cancel
+                </button>
+                <button type="submit" className="flex-1 bg-amber-500 text-black px-4 py-3 rounded-lg font-semibold hover:bg-amber-400">
+                  Send
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};
+
+export default App;
